@@ -1,0 +1,757 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Templeton Academy — Videography Education</title>
+  <meta name="description" content="Learn to shoot, edit, and deliver professional client video work. Templeton Academy is the videography education platform for serious creators." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <style>
+    /* ── DESIGN SYSTEM — MODE B: LIGHT EDITORIAL ── */
+    :root {
+      --bg:           #FAFAF8;
+      --surface:      #FFFFFF;
+      --surface2:     #F7F5F1;
+      --border:       #E8E4DC;
+      --border2:      #D4CFC6;
+      --text:         #1A1A18;
+      --text2:        #4A4845;
+      --muted:        #9A9690;
+      --gold:         #C9A84C;
+      --gold-dim:     #A07C28;
+      --gold-light:   #E2C878;
+      --gold-tint:    rgba(201,168,76,0.08);
+      --gold-tint2:   rgba(201,168,76,0.04);
+      --shadow:       0 1px 4px rgba(0,0,0,0.06);
+      --shadow-lg:    0 2px 16px rgba(0,0,0,0.08);
+      --shadow-xl:    0 8px 40px rgba(0,0,0,0.10);
+      --radius:       12px;
+      --radius-sm:    8px;
+      --radius-lg:    20px;
+      --font-display: 'Cormorant Garamond', Georgia, serif;
+      --font-ui:      'Outfit', system-ui, sans-serif;
+      --font-mono:    'DM Mono', monospace;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: var(--font-ui); font-weight: 300;
+      background: var(--bg); color: var(--text);
+      -webkit-font-smoothing: antialiased; overflow-x: hidden;
+    }
+    a { color: inherit; text-decoration: none; }
+
+    /* ── LAYOUT ── */
+    .container { max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+    @media (max-width: 768px) { .container { padding: 0 20px; } }
+
+    /* ── EYEBROW ── */
+    .section-eyebrow {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 18px;
+    }
+    .section-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); flex-shrink: 0; }
+
+    /* ── SECTION TITLES ── */
+    .section-h2 {
+      font-family: var(--font-display); font-weight: 300;
+      font-size: clamp(36px, 5vw, 62px); line-height: 1.08;
+      letter-spacing: -0.01em; color: var(--text);
+    }
+    .section-h2 em { font-style: italic; color: var(--gold); font-weight: 400; }
+
+    /* ── BUTTONS ── */
+    .btn-primary {
+      display: inline-block; padding: 13px 28px;
+      background: var(--text); color: var(--bg); border: none;
+      border-radius: var(--radius-sm); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-primary:hover { background: #2e2e2a; transform: translateY(-1px); }
+
+    .btn-gold {
+      display: inline-block; padding: 13px 28px;
+      background: var(--gold); color: #fff; border: none;
+      border-radius: var(--radius-sm); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-gold:hover { background: var(--gold-light); transform: translateY(-1px); }
+
+    .btn-outline {
+      display: inline-block; padding: 12px 28px;
+      background: transparent; border: 1px solid var(--border2); color: var(--text2);
+      border-radius: var(--radius-sm); font-family: var(--font-mono);
+      font-size: 11px; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase;
+      cursor: pointer; transition: all .2s;
+    }
+    .btn-outline:hover { border-color: var(--text); color: var(--text); }
+
+    /* ── BADGE ── */
+    .badge {
+      display: inline-block; border: 1px solid var(--gold-dim); color: var(--gold);
+      background: var(--gold-tint); font-family: var(--font-mono); font-size: 9px;
+      font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 3px;
+    }
+
+    /* ── NAV ── */
+    nav {
+      position: sticky; top: 0; z-index: 100; height: 60px;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 0 48px;
+      background: rgba(10,10,10,0.97);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid #1e1e1e;
+    }
+    @media (max-width: 768px) { nav { padding: 0 20px; } }
+    .nav-logo {
+      font-family: var(--font-display); font-weight: 300; font-size: 22px;
+      letter-spacing: 0.02em; color: #F0EDE8;
+    }
+    .nav-logo strong { font-weight: 600; }
+    .nav-logo span { color: var(--gold); }
+    .nav-links { display: flex; align-items: center; gap: 28px; }
+    .nav-links a {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.14em; text-transform: uppercase; color: #908b86; transition: color .15s;
+    }
+    .nav-links a:hover { color: #F0EDE8; }
+    @media (max-width: 768px) { .nav-links { display: none; } }
+
+    /* ── HERO ── */
+    #hero {
+      padding: 96px 0 84px; border-bottom: 1px solid var(--border);
+      position: relative; overflow: hidden;
+    }
+    .hero-glow {
+      position: absolute; top: -100px; right: -60px;
+      width: 640px; height: 640px;
+      background: radial-gradient(ellipse at center, rgba(201,168,76,0.07) 0%, transparent 68%);
+      pointer-events: none;
+    }
+    .hero-grid-bg {
+      position: absolute; inset: 0;
+      background-image: linear-gradient(var(--border) 1px, transparent 1px), linear-gradient(90deg, var(--border) 1px, transparent 1px);
+      background-size: 64px 64px; opacity: 0.4; pointer-events: none;
+    }
+    .hero-inner { position: relative; z-index: 1; max-width: 1100px; margin: 0 auto; padding: 0 48px; }
+    @media (max-width: 768px) { .hero-inner { padding: 0 20px; } }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 500;
+      letter-spacing: 0.24em; text-transform: uppercase; color: var(--gold);
+      display: flex; align-items: center; gap: 10px; margin-bottom: 28px;
+      opacity: 0; animation: fadeUp .5s ease .05s forwards;
+    }
+    .hero-eyebrow::before { content: ''; width: 24px; height: 1px; background: var(--gold); }
+
+    h1.hero-headline {
+      font-family: var(--font-display); font-weight: 300;
+      font-size: clamp(56px, 9vw, 116px); line-height: 0.96;
+      letter-spacing: -0.02em; color: var(--text); margin-bottom: 32px;
+      opacity: 0; animation: fadeUp .6s ease .15s forwards;
+    }
+    h1.hero-headline em { font-style: italic; color: var(--gold); }
+    h1.hero-headline .indent { display: block; padding-left: clamp(48px, 10vw, 128px); }
+
+    .hero-sub {
+      max-width: 520px; font-size: 17px; font-weight: 300; line-height: 1.72;
+      color: var(--text2); margin-bottom: 44px;
+      opacity: 0; animation: fadeUp .6s ease .28s forwards;
+    }
+    .hero-actions {
+      display: flex; gap: 12px; flex-wrap: wrap; align-items: center;
+      opacity: 0; animation: fadeUp .6s ease .38s forwards;
+    }
+    .hero-stats {
+      display: flex; align-items: center; gap: 32px; flex-wrap: wrap;
+      margin-top: 64px; padding: 32px 40px;
+      border: 1px solid var(--border); border-radius: var(--radius);
+      background: #F7F5F1;
+      opacity: 0; animation: fadeUp .6s ease .48s forwards;
+    }
+    .stat-num {
+      font-family: var(--font-display); font-size: 40px; font-weight: 600;
+      color: var(--gold); line-height: 1;
+    }
+    .stat-label {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); margin-top: 4px;
+    }
+    .stat-divider { width: 1px; height: 44px; background: var(--border2); }
+
+    /* ── CURRICULUM ── */
+    #curriculum { padding: 96px 0; border-bottom: 1px solid var(--border); }
+    .curriculum-layout {
+      display: grid; grid-template-columns: 1fr 1.3fr; gap: 80px; align-items: start; margin-top: 56px;
+    }
+    @media (max-width: 900px) { .curriculum-layout { grid-template-columns: 1fr; gap: 40px; } }
+
+    .curriculum-body { font-size: 15px; font-weight: 300; color: var(--text2); line-height: 1.75; margin-top: 20px; }
+    .curriculum-body p + p { margin-top: 14px; }
+    .curriculum-badge-wrap { margin-top: 28px; }
+
+    .curriculum-list { display: flex; flex-direction: column; }
+    .curriculum-item {
+      display: flex; align-items: flex-start; gap: 20px;
+      padding: 20px 0; border-bottom: 1px solid var(--border); transition: padding-left .2s;
+    }
+    .curriculum-item:first-child { border-top: 1px solid var(--border); }
+    .curriculum-item:hover { padding-left: 6px; }
+    .curriculum-num {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.1em; color: var(--gold-dim); min-width: 26px; padding-top: 4px;
+    }
+    .curriculum-title { font-family: var(--font-display); font-size: 19px; font-weight: 600; color: var(--text); margin-bottom: 4px; }
+    .curriculum-desc { font-size: 13px; font-weight: 300; color: var(--muted); line-height: 1.55; }
+
+    /* ── TOOLS ── */
+    #tools { padding: 96px 0; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .tools-header { max-width: 580px; margin-bottom: 56px; }
+    .tools-header p { font-size: 15px; font-weight: 300; color: var(--text2); line-height: 1.72; margin-top: 18px; }
+    .tools-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .tools-grid { grid-template-columns: 1fr; } }
+
+    .tool-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px 28px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+      transition: box-shadow .25s, transform .25s;
+    }
+    .tool-card:hover { box-shadow: var(--shadow-xl); transform: translateY(-2px); }
+    .tool-card::after {
+      content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+      opacity: 0; transition: opacity .25s;
+    }
+    .tool-card:hover::after { opacity: 1; }
+    .tool-num {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 400;
+      letter-spacing: 0.18em; text-transform: uppercase; color: var(--gold-dim); margin-bottom: 16px;
+    }
+    .tool-icon {
+      width: 44px; height: 44px; background: var(--surface2); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); display: flex; align-items: center; justify-content: center;
+      font-size: 20px; margin-bottom: 18px;
+    }
+    .tool-name { font-family: var(--font-display); font-size: 22px; font-weight: 600; color: var(--text); margin-bottom: 10px; }
+    .tool-desc { font-size: 14px; font-weight: 300; color: var(--text2); line-height: 1.65; }
+    .tool-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 18px; }
+    .tool-chip {
+      font-family: var(--font-mono); font-size: 9px; font-weight: 400;
+      letter-spacing: 0.10em; text-transform: uppercase; padding: 3px 9px;
+      border: 1px solid var(--border2); border-radius: 3px; color: var(--muted);
+    }
+
+    /* ── PRICING ── */
+    #pricing { padding: 96px 0; border-bottom: 1px solid var(--border); }
+    .pricing-header { text-align: center; max-width: 540px; margin: 0 auto 56px; }
+    .pricing-header p { font-size: 15px; font-weight: 300; color: var(--text2); line-height: 1.72; margin-top: 16px; }
+    .pricing-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; max-width: 1100px; margin: 0 auto; }
+    @media (max-width: 900px) { .pricing-grid { grid-template-columns: 1fr; } }
+
+    .pricing-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 40px 36px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+    }
+    .pricing-card-featured {
+      border-color: var(--gold-dim);
+      background: linear-gradient(145deg, #FFFEF9, var(--surface));
+    }
+    .pricing-card-luxe {
+      background: linear-gradient(145deg, #0a0a0a, #141006);
+      border-color: var(--gold-dim);
+    }
+    .pricing-card-luxe::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .pricing-card-luxe .pricing-tier,
+    .pricing-card-luxe .pricing-period { color: #c8c4be; }
+    .pricing-card-luxe .pricing-feature { color: #9a9690; }
+    .pricing-card-luxe .pricing-feature::before { color: var(--gold-dim); }
+    .pricing-card-luxe .pricing-rule { background: #2a2a2a; }
+    .pricing-card-featured::before {
+      content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+    .pricing-tier { font-family: var(--font-display); font-size: 28px; font-weight: 600; color: var(--text); margin-bottom: 6px; }
+    .pricing-price {
+      font-family: var(--font-display); font-size: 60px; font-weight: 700;
+      line-height: 1; color: var(--gold); margin-bottom: 4px;
+    }
+    .pricing-price sup { font-size: 24px; font-weight: 300; vertical-align: top; margin-top: 10px; display: inline-block; }
+    .pricing-price sub { font-family: var(--font-mono); font-size: 11px; font-weight: 300; color: var(--muted); vertical-align: baseline; }
+    .pricing-period {
+      font-family: var(--font-mono); font-size: 10px; font-weight: 400;
+      letter-spacing: 0.12em; text-transform: uppercase; color: var(--muted); margin-bottom: 28px;
+    }
+    .pricing-rule { height: 1px; background: var(--border); margin-bottom: 24px; }
+    .pricing-features { list-style: none; display: flex; flex-direction: column; gap: 11px; margin-bottom: 32px; }
+    .pricing-feature {
+      display: flex; align-items: flex-start; gap: 10px;
+      font-size: 14px; font-weight: 300; color: var(--text2); line-height: 1.45;
+    }
+    .pricing-feature::before { content: '—'; font-family: var(--font-mono); font-size: 11px; color: var(--gold-dim); flex-shrink: 0; margin-top: 1px; }
+
+    /* ── ABOUT ── */
+    #about { padding: 96px 0; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .about-layout { display: grid; grid-template-columns: 1fr 1.4fr; gap: 80px; align-items: center; }
+    @media (max-width: 900px) { .about-layout { grid-template-columns: 1fr; gap: 40px; } }
+    .about-img {
+      aspect-ratio: 3/4; background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius); position: relative; overflow: hidden; box-shadow: var(--shadow-lg);
+      display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+    }
+    .about-img-icon { font-size: 44px; opacity: 0.2; }
+    .about-img-hint { font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .about-img-tag { position: absolute; bottom: 20px; left: 20px; }
+    .about-body { font-size: 15px; font-weight: 300; color: var(--text2); line-height: 1.75; margin-top: 20px; }
+    .about-body p + p { margin-top: 14px; }
+    .about-creds { display: flex; flex-direction: column; gap: 10px; margin-top: 32px; }
+    .about-cred {
+      display: flex; align-items: center; gap: 14px; padding: 14px 18px;
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: var(--radius-sm); box-shadow: var(--shadow);
+    }
+    .about-cred-icon { font-size: 17px; flex-shrink: 0; }
+    .about-cred-text { font-size: 13px; font-weight: 300; color: var(--text2); line-height: 1.4; }
+    .about-cred-text strong { color: var(--text); font-weight: 500; }
+
+    /* ── TESTIMONIALS ── */
+    #testimonials { padding: 96px 0; border-bottom: 1px solid var(--border); }
+    .testimonials-header { margin-bottom: 48px; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+    .testimonial-card {
+      background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius);
+      padding: 32px 28px; box-shadow: var(--shadow);
+    }
+    .testimonial-mark { font-family: var(--font-display); font-size: 52px; line-height: 0.6; color: var(--gold-dim); margin-bottom: 14px; display: block; }
+    .testimonial-quote { font-family: var(--font-display); font-size: 16px; font-weight: 400; font-style: italic; line-height: 1.75; color: var(--text2); margin-bottom: 24px; }
+    .testimonial-author { font-family: var(--font-mono); font-size: 9px; font-weight: 500; letter-spacing: 0.14em; text-transform: uppercase; color: var(--muted); }
+    .testimonial-author strong { display: block; color: var(--text); margin-bottom: 3px; font-size: 10px; letter-spacing: 0.12em; }
+
+    /* ── FAQ ── */
+    #faq { padding: 96px 0; background: var(--surface2); border-bottom: 1px solid var(--border); }
+    .faq-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 80px; align-items: start; }
+    @media (max-width: 900px) { .faq-layout { grid-template-columns: 1fr; gap: 36px; } }
+    .faq-side p { font-size: 14px; font-weight: 300; color: var(--muted); line-height: 1.7; margin-top: 16px; }
+    .faq-list { display: flex; flex-direction: column; }
+    .faq-item { border-bottom: 1px solid var(--border); overflow: hidden; }
+    .faq-item:first-child { border-top: 1px solid var(--border); }
+    .faq-q {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 20px 0; cursor: pointer; gap: 20px;
+      font-family: var(--font-display); font-size: 18px; font-weight: 600;
+      color: var(--text); transition: color .15s; user-select: none;
+    }
+    .faq-q:hover { color: var(--gold); }
+    .faq-plus { font-family: var(--font-mono); font-size: 20px; color: var(--gold-dim); flex-shrink: 0; transition: transform .3s; line-height: 1; font-weight: 300; }
+    .faq-item.open .faq-plus { transform: rotate(45deg); }
+    .faq-a {
+      max-height: 0; overflow: hidden; transition: max-height .35s ease, padding .3s ease;
+      font-size: 14px; font-weight: 300; color: var(--text2); line-height: 1.75;
+    }
+    .faq-item.open .faq-a { max-height: 200px; padding-bottom: 20px; }
+
+    /* ── CTA BAND ── */
+    #cta-band { padding: 96px 0; position: relative; overflow: hidden; }
+    .cta-band-glow {
+      position: absolute; inset: 0;
+      background: radial-gradient(ellipse 70% 100% at 50% 50%, rgba(201,168,76,0.06) 0%, transparent 70%);
+      pointer-events: none;
+    }
+    .cta-inner { position: relative; z-index: 1; text-align: center; max-width: 680px; margin: 0 auto; }
+    .cta-h2 {
+      font-family: var(--font-display); font-weight: 300;
+      font-size: clamp(44px, 7vw, 84px); line-height: 0.98;
+      letter-spacing: -0.02em; color: var(--text); margin-bottom: 24px;
+    }
+    .cta-h2 em { font-style: italic; color: var(--gold); }
+    .cta-p { font-size: 16px; font-weight: 300; color: var(--text2); line-height: 1.72; margin-bottom: 40px; }
+    .cta-actions { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-eyebrow { justify-content: center; margin-bottom: 20px; }
+
+    /* ── FOOTER ── */
+    footer {
+      padding: 36px 48px; border-top: 1px solid #1e1e1e;
+      background: #0a0a0a;
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px;
+    }
+    @media (max-width: 768px) { footer { padding: 28px 20px; flex-direction: column; text-align: center; } }
+    .footer-logo { font-family: var(--font-display); font-weight: 300; font-size: 20px; letter-spacing: 0.02em; color: #F0EDE8; }
+    .footer-logo strong { font-weight: 600; }
+    .footer-logo span { color: var(--gold); }
+    .footer-links { display: flex; gap: 24px; flex-wrap: wrap; justify-content: center; }
+    .footer-links a { font-family: var(--font-mono); font-size: 10px; font-weight: 400; letter-spacing: 0.12em; text-transform: uppercase; color: #908b86; transition: color .15s; }
+    .footer-links a:hover { color: var(--gold); }
+    .footer-copy { font-family: var(--font-mono); font-size: 10px; font-weight: 300; letter-spacing: 0.08em; color: #908b86; }
+
+    /* ── MOBILE STICKY ── */
+    .mobile-bar {
+      display: none; position: fixed; bottom: 0; left: 0; right: 0; z-index: 200;
+      padding: 12px 20px 24px; background: rgba(250,250,248,0.96);
+      border-top: 1px solid var(--border); backdrop-filter: blur(16px);
+      transform: translateY(100%); transition: transform .3s ease;
+    }
+    @media (max-width: 768px) { .mobile-bar { display: block; } }
+    .mobile-bar a {
+      display: block; text-align: center; padding: 14px; background: var(--gold); color: #fff;
+      font-family: var(--font-mono); font-size: 11px; font-weight: 500;
+      letter-spacing: 0.16em; text-transform: uppercase; border-radius: var(--radius-sm);
+    }
+
+    /* ── ANIMATIONS ── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .reveal { opacity: 0; transform: translateY(18px); transition: opacity .65s ease, transform .65s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0); }
+    .reveal-d1 { transition-delay: .1s; }
+    .reveal-d2 { transition-delay: .2s; }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><strong>Templeton</strong> <span>Academy</span></div>
+  <div class="nav-links">
+    <a href="#curriculum">Learn</a>
+    <a href="#tools">Tools</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#about">About</a>
+    <a href="#faq">FAQ</a>
+    <a href="https://templeton-academy.web.app" class="btn-gold" style="padding:8px 18px;font-size:10px;color:#0a0a0a;">Join Now</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-glow"></div>
+  <div class="hero-grid-bg"></div>
+  <div class="hero-inner">
+    <div class="hero-eyebrow">Templeton Academy — Videography Education</div>
+    <h1 class="hero-headline">
+      Build a video business<br>
+      that doesn't<br>
+      <em class="indent">burn you out.</em>
+    </h1>
+    <p class="hero-sub">Learn to shoot, edit, and deliver professional client work — with real systems, AI tools, and a community of creators who take this seriously.</p>
+    <div class="hero-actions">
+      <a href="https://templeton-academy.web.app" class="btn-gold" style="padding:14px 32px;font-size:11px;">Start for $495 / year</a>
+      <a href="#curriculum" class="btn-outline" style="padding:13px 28px;">See What's Included</a>
+    </div>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">4</div>
+        <div class="stat-label">AI-Powered Tools</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div>
+        <div class="stat-num">8+</div>
+        <div class="stat-label">Curriculum Areas</div>
+      </div>
+      <div class="stat-divider"></div>
+      <div>
+        <div class="stat-num">1</div>
+        <div class="stat-label">Active Instructor</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CURRICULUM -->
+<section id="curriculum">
+  <div class="container">
+    <div class="curriculum-layout">
+      <div class="reveal">
+        <div class="section-eyebrow">The Video Creator Blueprint</div>
+        <h2 class="section-h2">Everything you need to go <em>professional.</em></h2>
+        <div class="curriculum-body">
+          <p>This isn't a video course full of fluff. It's a full workflow system — from your first client inquiry through final delivery — taught by someone who does this for a living.</p>
+          <p>Wedding videography, corporate work, pricing, proposals, SOPs. If it's part of running a real video business, it's in here.</p>
+        </div>
+        <div class="curriculum-badge-wrap">
+          <span class="badge">✦ In Development — Members Get Early Access</span>
+        </div>
+      </div>
+      <div class="curriculum-list reveal reveal-d1">
+        <div class="curriculum-item"><span class="curriculum-num">01</span><div><div class="curriculum-title">Gear Selection & Setup</div><div class="curriculum-desc">Build a working kit at any budget. What to buy first, what to skip, and when to upgrade.</div></div></div>
+        <div class="curriculum-item"><span class="curriculum-num">02</span><div><div class="curriculum-title">Pre-Production & Client Communication</div><div class="curriculum-desc">Questionnaires, calls, contracts. How to run a client from inquiry to shoot day.</div></div></div>
+        <div class="curriculum-item"><span class="curriculum-num">03</span><div><div class="curriculum-title">Wedding Videography Workflow</div><div class="curriculum-desc">Full-day coverage strategy. What to capture, in what order, and how to never miss the moments that matter.</div></div></div>
+        <div class="curriculum-item"><span class="curriculum-num">04</span><div><div class="curriculum-title">Corporate & Promotional Video</div><div class="curriculum-desc">Interviews, b-roll, brand story. How to deliver polished work on a tight schedule.</div></div></div>
+        <div class="curriculum-item"><span class="curriculum-num">05</span><div><div class="curriculum-title">Editing & Delivery Standards</div><div class="curriculum-desc">Color grading, audio, export settings. How to deliver files clients can actually use.</div></div></div>
+        <div class="curriculum-item"><span class="curriculum-num">06</span><div><div class="curriculum-title">Pricing, Packages & Proposals</div><div class="curriculum-desc">Stop underselling. Build tiered packages, write real proposals, and present your price with confidence.</div></div></div>
+        <div class="curriculum-item"><span class="curriculum-num">07</span><div><div class="curriculum-title">Getting Your First Clients</div><div class="curriculum-desc">Portfolio strategy, outreach, and how to book paid work before you feel ready.</div></div></div>
+        <div class="curriculum-item"><span class="curriculum-num">08</span><div><div class="curriculum-title">Systems & SOPs for Scale</div><div class="curriculum-desc">Build repeatable processes so every project starts from a solid foundation, not from scratch.</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TOOLS -->
+<section id="tools">
+  <div class="container">
+    <div class="tools-header reveal">
+      <div class="section-eyebrow">AI Tools — Live Now</div>
+      <h2 class="section-h2">Your business infrastructure, <em>built-in.</em></h2>
+      <p>Four AI-powered tools available to all members today. No waitlist, no extra charge.</p>
+    </div>
+    <div class="tools-grid">
+      <div class="tool-card reveal">
+        <div class="tool-num">Tool 01</div>
+        <div class="tool-icon">🎬</div>
+        <div class="tool-name">Brief Generator</div>
+        <div class="tool-desc">Answer a few questions about your project and receive a formatted editing brief — ready to hand to an editor or use yourself.</div>
+        <div class="tool-chips"><span class="tool-chip">Weddings</span><span class="tool-chip">Corporate</span><span class="tool-chip">Events</span><span class="tool-chip">PDF Export</span></div>
+      </div>
+      <div class="tool-card reveal reveal-d1">
+        <div class="tool-num">Tool 02</div>
+        <div class="tool-icon">💼</div>
+        <div class="tool-name">Proposal Generator</div>
+        <div class="tool-desc">Get a market-aware pricing recommendation, a complete client-ready proposal, and a script for presenting your price confidently.</div>
+        <div class="tool-chips"><span class="tool-chip">Good/Better/Best</span><span class="tool-chip">Talk Track</span><span class="tool-chip">PDF Export</span></div>
+      </div>
+      <div class="tool-card reveal reveal-d2">
+        <div class="tool-num">Tool 03</div>
+        <div class="tool-icon">📋</div>
+        <div class="tool-name">SOP Builder</div>
+        <div class="tool-desc">Build a complete SOP for each service type — client questionnaire, prep checklist, delivery checklist, and a 3-email follow-up sequence.</div>
+        <div class="tool-chips"><span class="tool-chip">Per Service</span><span class="tool-chip">Email Sequences</span><span class="tool-chip">Saved to Profile</span></div>
+      </div>
+      <div class="tool-card reveal reveal-d2">
+        <div class="tool-num" style="display:flex;align-items:center;justify-content:space-between;">Tool 04 <span class="badge" style="font-size:8px;padding:2px 8px;">Premium+</span></div>
+        <div class="tool-icon">🎯</div>
+        <div class="tool-name">Video Production Manager</div>
+        <div class="tool-desc">A custom-built prompt engine for full creative production planning. Generate branded creative briefs, production outlines, shot lists, storyboards, and more — all in one place.</div>
+        <div class="tool-chips"><span class="tool-chip">Creative Briefs</span><span class="tool-chip">Shot Lists</span><span class="tool-chip">Storyboards</span><span class="tool-chip">Production Outlines</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing">
+  <div class="container">
+    <div class="pricing-header reveal">
+      <div class="section-eyebrow">Membership</div>
+      <h2 class="section-h2">Simple, <em>annual</em> pricing.</h2>
+      <p>One fee covers tools, community, and course access as content rolls out. No monthly drip billing.</p>
+    </div>
+    <div class="pricing-grid">
+      <!-- Standard -->
+      <div class="pricing-card reveal">
+        <div style="margin-bottom:18px;"><span class="badge">Entry Tier</span></div>
+        <div class="pricing-tier">Standard</div>
+        <div class="pricing-price"><sup>$</sup>495<sub> / yr</sub></div>
+        <div class="pricing-period">Billed annually</div>
+        <div class="pricing-rule"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature">All 3 AI tools — Brief, Proposal, SOP Builder</li>
+          <li class="pricing-feature">Community feed — post, ask, share wins</li>
+          <li class="pricing-feature">Access to exclusive digital products — purchase individually</li>
+          <li class="pricing-feature">Monthly Group Zooms — live sessions with Nate and the community</li>
+          <li class="pricing-feature">Private consultations with Nate available at $150 / hr</li>
+        </ul>
+        <a href="https://templeton-academy.web.app" class="btn-outline" style="display:block;text-align:center;padding:13px;">Get Standard Access</a>
+      </div>
+      <!-- Premium -->
+      <div class="pricing-card pricing-card-featured reveal reveal-d1">
+        <div style="margin-bottom:18px;"><span class="badge">Mid Tier</span></div>
+        <div class="pricing-tier">Luxe</div>
+        <div class="pricing-price"><sup>$</sup>695<sub> / yr</sub></div>
+        <div class="pricing-period">Billed annually</div>
+        <div class="pricing-rule"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature">Everything in Standard</li>
+          <li class="pricing-feature">Video Creator Blueprint — full access</li>
+          <li class="pricing-feature">Video Production Manager AI tool</li>
+          <li class="pricing-feature">Priority support</li>
+          <li class="pricing-feature">Digital products bundled or discounted</li>
+          <li class="pricing-feature">All future production training programs</li>
+          <li class="pricing-feature">Early access to all new features and AI tools before they go live</li>
+          <li class="pricing-feature">Private 1-on-1 sessions with Nate — up to 30 min, 1x per month (subject to availability)</li>
+        </ul>
+        <a href="https://templeton-academy.web.app" class="btn-gold" style="display:block;text-align:center;padding:13px;">Get Luxe Access</a>
+      </div>
+      <!-- Luxe -->
+      <div class="pricing-card pricing-card-luxe reveal reveal-d2">
+        <div style="margin-bottom:18px;"><span class="badge" style="border-color:var(--gold);letter-spacing:0.18em;">✦ Top Tier</span></div>
+        <div class="pricing-tier">Premium</div>
+        <div class="pricing-price"><sup>$</sup>895<sub> / yr</sub></div>
+        <div class="pricing-period">Billed annually</div>
+        <div class="pricing-rule"></div>
+        <ul class="pricing-features">
+          <li class="pricing-feature">Everything in Standard + Luxe</li>
+          <li class="pricing-feature">All future digital products — included</li>
+          <li class="pricing-feature">Private 1-on-1 sessions with Nate — up to 30 min, 2x per month (subject to availability)</li>
+          <li class="pricing-feature">Nate edit cleanup — $295 flat per video, up to 10 min of footage; requires proxies & Premiere Pro project file (subject to availability)</li>
+        </ul>
+        <a href="https://templeton-academy.web.app" class="btn-primary" style="display:block;text-align:center;padding:13px;">Get Premium Access</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="container">
+    <div class="about-layout">
+      <div class="about-img reveal">
+        <div class="about-img-icon">🎥</div>
+        <div class="about-img-hint">Photo of Nate</div>
+        <div class="about-img-tag"><span class="badge">Nate Templeton</span></div>
+      </div>
+      <div class="reveal reveal-d1">
+        <div class="section-eyebrow">About the Instructor</div>
+        <h2 class="section-h2">Taught by someone <em>still doing it.</em></h2>
+        <div class="about-body">
+          <p>Nate Templeton is a professional videographer based in Maryland, specializing in wedding and corporate video production under Templeton Image LLC.</p>
+          <p>Templeton Academy exists because most video education is taught by just sitting &amp; watching. Start actually "doing."</p>
+          <p>If you want to learn from someone who booked a wedding last weekend and a corporate client this week, this is where you do it.</p>
+        </div>
+        <div class="about-creds">
+          <div class="about-cred"><span class="about-cred-icon">💍</span><span class="about-cred-text"><strong>Wedding Videography</strong> — Primary specialty, active client roster</span></div>
+          <div class="about-cred"><span class="about-cred-icon">📹</span><span class="about-cred-text"><strong>Corporate & Promotional Video</strong> — Secondary market, ongoing clients</span></div>
+          <div class="about-cred"><span class="about-cred-icon">📍</span><span class="about-cred-text"><strong>Based in Maryland</strong> — Serving the DMV region and beyond</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+  <div class="container">
+    <div class="testimonials-header reveal">
+      <div class="section-eyebrow">What Members Say</div>
+      <h2 class="section-h2">From creators <em>in the work.</em></h2>
+    </div>
+    <div class="testimonials-grid">
+      <div class="testimonial-card reveal">
+        <span class="testimonial-mark">"</span>
+        <div class="testimonial-quote">The Proposal Generator alone paid for my membership in the first week. I stopped guessing and started sending prices I can actually stand behind.</div>
+        <div class="testimonial-author"><strong>James R.</strong>Wedding & Event Videographer</div>
+      </div>
+      <div class="testimonial-card reveal reveal-d1">
+        <span class="testimonial-mark">"</span>
+        <div class="testimonial-quote">I've been shooting for two years but running like a hobbyist. The SOP Builder helped me build the backend of my business in one afternoon.</div>
+        <div class="testimonial-author"><strong>Danielle M.</strong>Corporate Video Creator</div>
+      </div>
+      <div class="testimonial-card reveal reveal-d2">
+        <span class="testimonial-mark">"</span>
+        <div class="testimonial-quote">Nate teaches the way someone who's actively doing it teaches. Not a course from 2019. Real pricing, real client situations, real systems.</div>
+        <div class="testimonial-author"><strong>Marcus T.</strong>Freelance Videographer</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="container">
+    <div class="faq-layout">
+      <div class="faq-side reveal">
+        <div class="section-eyebrow">FAQ</div>
+        <h2 class="section-h2">Common <em>questions.</em></h2>
+        <p>If something isn't answered here, reach out via the community feed once you're a member.</p>
+      </div>
+      <div class="faq-list reveal reveal-d1">
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Do I need experience to join?<span class="faq-plus">+</span></div>
+          <div class="faq-a">No. The curriculum is designed for aspiring videographers, hobbyists transitioning to professional work, and early-career creators. Some content assumes you have a camera — but it doesn't assume you have experience.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Are the AI tools available right now?<span class="faq-plus">+</span></div>
+          <div class="faq-a">Yes. All four AI tools (Brief Generator, Proposal Generator, SOP Builder, Video Production Manager) are live and available to every member today, regardless of tier. They're in beta but fully functional.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">When does the Video Creator Blueprint launch?<span class="faq-plus">+</span></div>
+          <div class="faq-a">The Blueprint is in active development. Members get early access as modules go live — you won't wait for the full course to finish. Premium members get full access; Standard members get previews.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">What's the difference between Standard and Premium?<span class="faq-plus">+</span></div>
+          <div class="faq-a">Standard gives you all three AI tools, the community feed, and early access to course content. Luxe adds the Video Production Manager tool, full Blueprint access, monthly Zooms with Nate, direct Q&A, and bundled digital products. Premium includes everything in both tiers, plus all future digital products, private 1-on-1 sessions with Nate (up to 30 min, 2x/month), and access to Nate's edit cleanup service.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Is there a refund policy?<span class="faq-plus">+</span></div>
+          <div class="faq-a">Reach out within 14 days of joining if it's not a fit. Membership is annual with no automatic renewals — you'll get a reminder before your year is up.</div>
+        </div>
+        <div class="faq-item">
+          <div class="faq-q" onclick="toggleFaq(this)">Is 1-on-1 mentoring available?<span class="faq-plus">+</span></div>
+          <div class="faq-a">1-on-1 mentoring with Nate is coming. Format options will include single sessions, monthly retainers, and project-based coaching. Details will be announced to members first.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<section id="cta-band">
+  <div class="cta-band-glow"></div>
+  <div class="container">
+    <div class="cta-inner reveal">
+      <div class="section-eyebrow cta-eyebrow">Join Templeton Academy</div>
+      <h2 class="cta-h2">Ready to build<br><em>the real thing?</em></h2>
+      <p class="cta-p">Join Templeton Academy and start with the tools, curriculum, and community you need to run a professional video business.</p>
+      <div class="cta-actions">
+        <a href="https://templeton-academy.web.app" class="btn-gold" style="padding:14px 32px;font-size:11px;">Join for $495 / year</a>
+        <a href="https://templeton-academy.web.app" class="btn-outline" style="padding:13px 28px;">Luxe — $695</a>
+        <a href="https://templeton-academy.web.app" class="btn-primary" style="padding:13px 28px;">Premium — $895</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-logo"><strong>Templeton</strong> <span>Academy</span></div>
+  <div class="footer-links">
+    <a href="https://templetonimage.com" target="_blank">templetonimage.com</a>
+    <a href="https://theaccountabilityco.com/" target="_blank">The Accountability Challenge Co.</a>
+    <a href="mailto:academy@templetonimage.com">Contact</a>
+  </div>
+  <div class="footer-copy">© 2026 Templeton Image LLC</div>
+</footer>
+
+<!-- MOBILE STICKY -->
+<div class="mobile-bar" id="mobile-bar">
+  <a href="https://templeton-academy.web.app">Join Now — From $495 / year</a>
+</div>
+
+<script>
+  function toggleFaq(el) {
+    const item = el.parentElement;
+    const isOpen = item.classList.contains('open');
+    document.querySelectorAll('.faq-item.open').forEach(i => i.classList.remove('open'));
+    if (!isOpen) item.classList.add('open');
+  }
+
+  const revealEls = document.querySelectorAll('.reveal');
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('visible'); observer.unobserve(e.target); } });
+  }, { threshold: 0.10 });
+  revealEls.forEach(el => observer.observe(el));
+
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      e.preventDefault();
+      const t = document.querySelector(a.getAttribute('href'));
+      if (t) t.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+  });
+
+  const bar = document.getElementById('mobile-bar');
+  window.addEventListener('scroll', () => {
+    bar.style.transform = window.scrollY > 300 ? 'translateY(0)' : 'translateY(100%)';
+  });
+</script>
+</body>
+</html>
